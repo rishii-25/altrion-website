@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Altrion</title>
+<meta name="description" content="Altrion helps undergraduate engineers find their track and build real projects in ML, VLSI, Robotics and Embedded systems, guided by an AI tutor and mentors.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="band dark hero">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="index.html" aria-label="Altrion home">
+        <svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><polygon points="6,92 40,8 50,8 50,38 28,92" fill="#93C5FD"/><polygon points="50,8 60,8 94,92 72,92 50,38" fill="#2563EB"/><polygon points="50,60 58,70 50,80 42,70" fill="#fff"/></svg>
+        <svg width="112" height="24" viewBox="0 18 470 64" aria-hidden="true"><polygon points="0,80 23,19 37,19 60,80 46,80 30,38 14,80" fill="#fff"/><text x="72" y="80" font-family="Sora, sans-serif" font-weight="700" font-size="84" letter-spacing="8" fill="#fff">LTRION</text></svg>
+      </a>
+      <div class="links">
+        <a href="#tracks">Programs</a>
+        <a href="#how">How it works</a>
+        <a href="#vision">Vision</a>
+        <a href="#about">About</a>
+        <a href="careers.html">Careers</a>
+      </div>
+      <a class="btn primary" href="#join">Apply</a>
+    </nav>
+
+    <div class="hero-grid">
+      <div>
+        <h1>Find your track. Go higher.</h1>
+        <p class="lede">Altrion helps undergraduate engineers choose a direction in ML, VLSI, Robotics or Embedded systems, and build a real project in it, guided by an AI tutor and experienced mentors.</p>
+        <div class="cta">
+          <a class="btn primary" href="#join">Apply to a program</a>
+          <a class="btn ghost" href="#tracks">Explore the tracks</a>
+        </div>
+        <div class="facts">
+          <div><b>4 tracks</b><span>ML, VLSI, Robotics, Embedded</span></div>
+          <div><b>4 weeks</b><span>from first setup to a shipped project</span></div>
+          <div><b>1 portfolio</b><span>repo, demo and certificate per student</span></div>
+        </div>
+      </div>
+
+      <svg class="pinout" viewBox="0 0 600 500" role="img" aria-label="Four tracks, ML, VLSI, Robotics and Embedded, route like circuit traces into the Altrion mark">
+        <path class="trace" d="M8 372 H 300 V 336"/>
+        <path class="trace" d="M8 408 H 344 V 336"/>
+        <path class="trace" d="M8 444 H 516 V 336"/>
+        <path class="trace lit" d="M8 480 H 556 V 336"/>
+        <rect class="pad" x="0" y="364" width="16" height="16" rx="3"/>
+        <rect class="pad" x="0" y="400" width="16" height="16" rx="3"/>
+        <rect class="pad" x="0" y="436" width="16" height="16" rx="3"/>
+        <rect class="pad" x="0" y="472" width="16" height="16" rx="3" style="stroke:#93C5FD"/>
+        <text x="30" y="361">ML</text>
+        <text x="30" y="397">VLSI</text>
+        <text x="30" y="433">Robotics</text>
+        <text x="30" y="469">Embedded</text>
+        <g class="peak" transform="translate(270,40) scale(3.2)">
+          <polygon points="6,92 40,8 50,8 50,38 28,92" fill="#93C5FD"/>
+          <polygon points="50,8 60,8 94,92 72,92 50,38" fill="#2563EB"/>
+          <polygon points="50,60 58,70 50,80 42,70" fill="#fff"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="tracks">
+  <div class="wrap">
+    <div class="head">
+      <h2>Four tracks. One real project in each.</h2>
+      <p>Every track starts from the basics and ends with a working project. Students who are unsure where to begin get help choosing in week 0.</p>
+    </div>
+    <div class="tracks">
+      <article class="track">
+        <h3>Machine Learning</h3>
+        <p class="what">Teach software to see, predict and decide.</p>
+        <ul><li>House price predictor</li><li>Handwritten digit recognizer</li><li>Study-help chatbot</li></ul>
+        <p class="tools">Python, NumPy, scikit-learn, PyTorch</p>
+      </article>
+      <article class="track">
+        <h3>VLSI</h3>
+        <p class="what">Design the digital logic inside chips.</p>
+        <ul><li>4-bit ALU in Verilog</li><li>Traffic-light controller (FSM)</li><li>UART transmitter</li></ul>
+        <p class="tools">Verilog, Icarus Verilog, GTKWave, Yosys</p>
+      </article>
+      <article class="track">
+        <h3>Robotics</h3>
+        <p class="what">Make machines sense, move and react.</p>
+        <ul><li>Line-following robot</li><li>Obstacle-avoiding rover</li><li>ROS 2 robot controller in simulation</li></ul>
+        <p class="tools">Arduino, ROS 2, Gazebo</p>
+      </article>
+      <article class="track">
+        <h3>Embedded Systems</h3>
+        <p class="what">Program the hardware directly.</p>
+        <ul><li>Temperature logger on ESP32</li><li>LED matrix driver</li><li>IoT sensor dashboard</li></ul>
+        <p class="tools">C, ESP32, STM32, FreeRTOS basics</p>
+      </article>
+    </div>
+    <div class="cross">
+      <b>Crossover project: machine learning for chip design</b>
+      <span>Predict logic-gate delay with ML, an area chip companies are actively investing in.</span>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="how">
+  <div class="wrap">
+    <div class="head">
+      <h2>How a program runs</h2>
+      <p>Four weeks, in small groups. Students build the project themselves, with the AI tutor every day and a mentor every week.</p>
+    </div>
+    <ol class="weeks">
+      <li><span class="wk">Week 0</span><h3>Choose a track</h3><p>A short application and a call to match each student with the right track and project.</p></li>
+      <li><span class="wk">Week 1</span><h3>Set up and start</h3><p>Install the tools, learn the basics and get a first version running.</p></li>
+      <li><span class="wk">Week 2</span><h3>Build the core</h3><p>Write the main parts of the project. First mentor review.</p></li>
+      <li><span class="wk">Week 3</span><h3>Test and improve</h3><p>Find the bugs, measure the results and make it work properly.</p></li>
+      <li><span class="wk">Week 4</span><h3>Ship it</h3><p>A public repository, a demo video and a certificate of completion.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="tutor">
+  <div class="wrap tutor">
+    <div>
+      <h2>A tutor that asks before it tells</h2>
+      <p class="muted" style="margin-top:16px;font-size:17px">The Altrion AI tutor is available whenever a student is stuck, but it does not write the project for them. It guides them to the answer so they learn how to find it next time.</p>
+      <ul class="points">
+        <li><b>Hints, not full code</b><span>Guiding questions and small nudges, so the work stays the student's own.</span></li>
+        <li><b>Knows the project</b><span>It follows each track's checklist and knows what the student should be working on this week.</span></li>
+        <li><b>Mentor in the loop</b><span>Mentors see where students got stuck and cover it in the weekly review.</span></li>
+      </ul>
+    </div>
+    <div class="chat" aria-label="Example conversation with the AI tutor">
+      <div class="top"><span>Altrion tutor, VLSI track</span><span>Example conversation</span></div>
+      <p class="msg me">My UART output shows random characters on the terminal.</p>
+      <p class="msg ai">Random characters usually mean both sides disagree on timing. What baud rate is your transmitter's clock divider set for, and what is your terminal set to?</p>
+      <p class="msg me">9600 in my Verilog, 115200 in the terminal.</p>
+      <p class="msg ai">That's the bug. Which side would you change? If it's the Verilog, how would you work out the new divider for a 50 MHz clock?</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="outcomes">
+  <div class="wrap">
+    <div class="head">
+      <h2>What every student leaves with</h2>
+      <p>Proof of real work that recruiters and professors can open and check.</p>
+    </div>
+    <div class="outcomes">
+      <div><b>A public repository</b><span>Clean, documented code on GitHub.</span></div>
+      <div><b>A demo video</b><span>A short walkthrough of the working project.</span></div>
+      <div><b>A certificate</b><span>Issued by Altrion on completion.</span></div>
+      <div><b>A next-step plan</b><span>What to learn and build next in the chosen track.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="vision">
+  <div class="wrap">
+    <div class="head">
+      <h2>From training engineers to building chips</h2>
+      <p>Altrion begins as an academy. Our long-term plan is to grow, one step at a time, into a company that designs edge-AI chips for robots and embedded devices.</p>
+    </div>
+    <ol class="stages">
+      <li><span class="n">1</span><b>Altrion Academy</b><span>Tracks, projects and the AI tutor. Where we are today.</span></li>
+      <li><span class="n">2</span><b>Design services</b><span>RTL design, verification and FPGA work with our best alumni.</span></li>
+      <li><span class="n">3</span><b>ML for chip design</b><span>Software that predicts timing and delay to speed up chip design.</span></li>
+      <li><span class="n">4</span><b>Chip IP</b><span>RISC-V cores and small AI accelerator blocks.</span></li>
+      <li><span class="n">5</span><b>Edge-AI chip</b><span>A low-power chip that runs ML on robots and sensors.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt" id="about">
+  <div class="wrap founder">
+    <div>
+      <h2>About Altrion</h2>
+      <p class="muted" style="margin-top:16px;font-size:17px">Altrion was founded by Rishik Thammisetty, who works where machine learning meets chip design, to give undergraduate engineers the clear direction and hands-on guidance that is hard to find early in college.</p>
+      <p style="margin-top:20px"><a href="https://www.linkedin.com/in/rishii25t4" style="color:var(--accent);font-weight:600">Rishik Thammisetty on LinkedIn</a></p>
+    </div>
+    <dl>
+      <dt>Education</dt><dd>EEE undergraduate, National Institute of Technology Andhra Pradesh, with a minor in AI and Robotics</dd>
+      <dt>Research</dt><dd>Research intern at IIT Kharagpur (IEEE EMBS) and IIT Bhilai, working on deep learning for medical and image data</dd>
+      <dt>Chip design</dt><dd>NPTEL Silver in VLSI Design Flow: RTL to GDS; ML-assisted timing analysis and RISC-V processor projects</dd>
+      <dt>On campus</dt><dd>Student Internship Coordinator for EEE and technical volunteer at the e-Yantra Robotics Club</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="band" id="careers">
+  <div class="wrap teaser">
+    <div>
+      <h2>Build Altrion with us</h2>
+      <p>We are looking for mentors, developers and campus leads who want to help engineers find their path.</p>
+      <div class="cta"><a class="btn primary" href="careers.html">See open roles</a></div>
+    </div>
+    <div class="roles" aria-label="Teams that are hiring">
+      <span class="chip">Track mentors</span><span class="chip">AI tutor platform</span><span class="chip">Campus ambassadors</span><span class="chip">Content and design</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band dark" id="join">
+  <div class="wrap">
+    <div class="join">
+      <div>
+        <h2>Apply to the next program</h2>
+        <p>Program dates are announced on our LinkedIn page. Write to us to apply, or to ask which track suits you best.</p>
+      </div>
+      <div>
+        <a class="btn primary" href="mailto:rishik25t4@gmail.com?subject=Altrion%20program%20application">Email your application</a>
+        <p class="mail">rishik25t4@gmail.com</p>
+      </div>
+    </div>
+    <div class="foot">
+      <span>© 2026 Altrion</span>
+      <a href="#tracks">Programs</a>
+      <a href="#vision">Vision</a>
+      <a href="careers.html">Careers</a>
+      <span class="grow">Vijayawada, Andhra Pradesh, India</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
