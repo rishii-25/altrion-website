@@ -176,3 +176,14 @@ nav .links a:hover,nav .links a[aria-current=page]{color:#fff}
 .job .sub{color:var(--muted);font-size:14.5px;margin-top:4px}
 @media (max-width:720px){nav .links{display:none}nav .btn{margin-left:auto}.hero-grid,.head,.tutor,.founder,.join,.teaser,.values,.job .body{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.facts b{display:inline;margin-right:8px}.filters select{min-width:0;width:100%}.filters label{flex:1 1 140px}.filters .count{margin-left:0;width:100%}}
 @media (max-width:560px){.tracks,.outcomes,.process{grid-template-columns:minmax(0,1fr)}.track,.track+.track{padding-left:0;border-right:0}.track+.track{border-top:1px solid var(--line)}.search{flex-direction:column}}
+
+/* Winter Cohort 01 announcement */
+.cohort-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:4px 0 18px;padding:10px 16px;border-radius:12px;background:#13204A;border:1px solid #2A3A70;color:#DDE6FF;text-decoration:none;font-size:15px}
+.cohort-bar b{font-family:Sora,sans-serif;color:#fff}
+.cohort-bar .dot{width:8px;height:8px;border-radius:50%;background:#4ADE80;flex:0 0 auto}
+.cohort-bar .go{margin-left:auto;font-weight:600;color:#93C5FD}
+.cohort-bar:hover{border-color:#93C5FD}
+.cohort-bar:hover .go{color:#fff}
+@media (max-width:600px){.cohort-bar .go{margin-left:0}}
+.cohort-pill{display:inline-block;margin:0 0 14px;padding:5px 12px;border-radius:999px;background:rgba(147,197,253,.14);color:#BFDBFE;font-size:14.5px;font-weight:600}
+@media (max-width:600px){.cohort-pill{display:none}}
