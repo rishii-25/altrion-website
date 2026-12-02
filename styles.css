@@ -187,3 +187,19 @@ nav .links a:hover,nav .links a[aria-current=page]{color:#fff}
 @media (max-width:600px){.cohort-bar .go{margin-left:0}}
 .cohort-pill{display:inline-block;margin:0 0 14px;padding:5px 12px;border-radius:999px;background:rgba(147,197,253,.14);color:#BFDBFE;font-size:14.5px;font-weight:600}
 @media (max-width:600px){.cohort-pill{display:none}}
+
+/* project levels and EV pilot */
+.track li{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lvl{flex:0 0 auto;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.lvl.b{background:#DCFCE7;color:#166534}
+.lvl.i{background:#DBEAFE;color:#1E3A8A}
+.lvl.a{background:#FEF3C7;color:#92400E}
+.ev{margin-top:28px;padding:22px 24px;background:var(--soft);border-radius:12px}
+.ev-head h3{font-family:Sora,sans-serif;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ev-head p{color:var(--muted);margin-top:6px;max-width:70ch}
+.ev .tag{font-family:inherit;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--accent);color:var(--bg)}
+.ev ul{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+.ev li{padding:9px 0;border-top:1px solid var(--line);font-size:15px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ev .tools{margin-top:14px;font-size:14px;color:var(--muted)}
+@media (max-width:900px){.ev ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ev ul{grid-template-columns:minmax(0,1fr)}}

@@ -77,38 +77,42 @@
 <section class="band" id="tracks">
   <div class="wrap">
     <div class="head">
-      <h2>Four tracks. One real project in each.</h2>
-      <p>Every track starts from the basics and ends with a working project. Students who are unsure where to begin get help choosing in week 0.</p>
+      <h2>Choose a track. Build one real project.</h2>
+      <p>24 project specifications across four tracks, at Beginner, Intermediate and Advanced level. Every project has four weekly milestones, mentor review and a GitHub deliverable. Students who are unsure where to begin get help choosing.</p>
     </div>
     <div class="tracks">
       <article class="track">
         <h3>Machine Learning</h3>
         <p class="what">Teach software to see, predict and decide.</p>
-        <ul><li>House price predictor</li><li>Handwritten digit recognizer</li><li>Study-help chatbot</li></ul>
-        <p class="tools">Python, NumPy, scikit-learn, PyTorch</p>
+        <ul><li>House price predictor<span class="lvl b">Beginner</span></li><li>Handwritten digit recognizer<span class="lvl b">Beginner</span></li><li>Study-notes chatbot<span class="lvl i">Intermediate</span></li><li>Gate-delay predictor (ML for chips)<span class="lvl i">Intermediate</span></li><li>Custom object detector (YOLO)<span class="lvl a">Advanced</span></li><li>Fine-tuned transformer for text classification<span class="lvl a">Advanced</span></li></ul>
+        <p class="tools">Python, scikit-learn, PyTorch, Hugging Face, YOLO</p>
       </article>
       <article class="track">
         <h3>VLSI</h3>
         <p class="what">Design the digital logic inside chips.</p>
-        <ul><li>4-bit ALU in Verilog</li><li>Traffic-light controller (FSM)</li><li>UART transmitter</li></ul>
-        <p class="tools">Verilog, Icarus Verilog, GTKWave, Yosys</p>
+        <ul><li>4-bit ALU in Verilog<span class="lvl b">Beginner</span></li><li>Traffic-light controller (FSM)<span class="lvl b">Beginner</span></li><li>UART transmitter<span class="lvl i">Intermediate</span></li><li>8-bit mini CPU<span class="lvl i">Intermediate</span></li><li>Asynchronous FIFO with clock-domain crossing<span class="lvl a">Advanced</span></li><li>RV32I RISC-V core (single-cycle)<span class="lvl a">Advanced</span></li></ul>
+        <p class="tools">Verilog, Icarus Verilog, GTKWave, Yosys, RARS</p>
       </article>
       <article class="track">
         <h3>Robotics</h3>
         <p class="what">Make machines sense, move and react.</p>
-        <ul><li>Line-following robot</li><li>Obstacle-avoiding rover</li><li>ROS 2 robot controller in simulation</li></ul>
-        <p class="tools">Arduino, ROS 2, Gazebo</p>
+        <ul><li>Line-following robot<span class="lvl b">Beginner</span></li><li>Obstacle-avoiding rover<span class="lvl b">Beginner</span></li><li>ROS 2 turtle controller<span class="lvl i">Intermediate</span></li><li>2-link robot arm (simulation)<span class="lvl i">Intermediate</span></li><li>Autonomous navigation with ROS 2 (SLAM + Nav2)<span class="lvl a">Advanced</span></li><li>Self-balancing robot with PID control<span class="lvl a">Advanced</span></li></ul>
+        <p class="tools">Arduino, ROS 2, Gazebo, Nav2, Python</p>
       </article>
       <article class="track">
         <h3>Embedded Systems</h3>
         <p class="what">Program the hardware directly.</p>
-        <ul><li>Temperature logger on ESP32</li><li>LED matrix driver</li><li>IoT sensor dashboard</li></ul>
-        <p class="tools">C, ESP32, STM32, FreeRTOS basics</p>
+        <ul><li>ESP32 temperature logger<span class="lvl b">Beginner</span></li><li>LED matrix scroller<span class="lvl b">Beginner</span></li><li>IoT sensor dashboard (MQTT)<span class="lvl i">Intermediate</span></li><li>Keypad smart lock<span class="lvl i">Intermediate</span></li><li>Multitasking sensor hub with FreeRTOS<span class="lvl a">Advanced</span></li><li>Bare-metal STM32 drivers (no HAL)<span class="lvl a">Advanced</span></li></ul>
+        <p class="tools">C, ESP32, STM32, FreeRTOS, MQTT</p>
       </article>
     </div>
-    <div class="cross">
-      <b>Crossover project: machine learning for chip design</b>
-      <span>Predict logic-gate delay with ML, an area chip companies are actively investing in.</span>
+    <div class="ev">
+      <div class="ev-head">
+        <h3>Electric Vehicles <span class="tag">Invite-only pilot</span></h3>
+        <p>Batteries, motors and power electronics that move EVs, built in simulation with industry-style tools. Open by invitation while we pilot it. Write to altrionhq@gmail.com if you're interested.</p>
+      </div>
+      <ul><li>EV energy and range model<span class="lvl b">Beginner</span></li><li>Battery pack design and cell model<span class="lvl b">Beginner</span></li><li>Battery SOC estimation (coulomb counting vs EKF)<span class="lvl i">Intermediate</span></li><li>Battery management system prototype<span class="lvl i">Intermediate</span></li><li>PMSM motor control with field-oriented control<span class="lvl a">Advanced</span></li><li>EV battery charger power stage (CC-CV)<span class="lvl a">Advanced</span></li></ul>
+      <p class="tools">Python, LTspice/ngspice, ESP32, optional MATLAB/Simulink</p>
     </div>
   </div>
 </section>
