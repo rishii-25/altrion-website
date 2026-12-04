@@ -30,6 +30,8 @@ nav{display:flex;align-items:center;gap:28px;padding-bottom:clamp(32px,5vw,64px)
 nav .links{display:flex;gap:24px;margin-left:auto;font-size:15px}
 nav .links a{text-decoration:none;color:#C3C9DB}
 nav .links a:hover,nav .links a[aria-current=page]{color:#fff}
+nav .nav-cta{display:flex;gap:10px}
+.join .mail a{color:#fff;font-weight:600}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
 .logo svg{display:block}
 
@@ -174,7 +176,7 @@ nav .links a:hover,nav .links a[aria-current=page]{color:#fff}
 @media (max-width:900px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}.track:nth-child(2){border-right:0}.track:nth-child(3){padding-left:0}.track:nth-child(n+3){border-top:1px solid var(--line)}.weeks,.stages{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto;padding-bottom:8px}.outcomes,.process{grid-template-columns:repeat(2,minmax(0,1fr))}.job summary{grid-template-columns:minmax(0,1fr) 24px}.job .meta{display:none}.job .sub{display:block}}
 @media (min-width:901px){.job .sub{display:none}}
 .job .sub{color:var(--muted);font-size:14.5px;margin-top:4px}
-@media (max-width:720px){nav .links{display:none}nav .btn{margin-left:auto}.hero-grid,.head,.tutor,.founder,.join,.teaser,.values,.job .body{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.facts b{display:inline;margin-right:8px}.filters select{min-width:0;width:100%}.filters label{flex:1 1 140px}.filters .count{margin-left:0;width:100%}}
+@media (max-width:720px){nav .links{display:none}nav .btn{margin-left:auto}nav .nav-cta{margin-left:auto}nav .nav-cta .btn{min-height:40px;padding:0 14px;font-size:15px}.hero-grid,.head,.tutor,.founder,.join,.teaser,.values,.job .body{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.facts b{display:inline;margin-right:8px}.filters select{min-width:0;width:100%}.filters label{flex:1 1 140px}.filters .count{margin-left:0;width:100%}}
 @media (max-width:560px){.tracks,.outcomes,.process{grid-template-columns:minmax(0,1fr)}.track,.track+.track{padding-left:0;border-right:0}.track+.track{border-top:1px solid var(--line)}.search{flex-direction:column}}
 
 /* Winter Cohort 01 announcement */
