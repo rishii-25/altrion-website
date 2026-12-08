@@ -250,3 +250,176 @@ nav .nav-cta{display:flex;gap:10px}
 .core{transform-box:fill-box;transform-origin:center;animation:spark 3.6s ease-out 3.5s infinite}
 @keyframes spark{0%,50%{transform:scale(1);filter:none}58%{transform:scale(1.35);filter:drop-shadow(0 0 3px #93C5FD) drop-shadow(0 0 8px #3B82F6)}80%,100%{transform:scale(1);filter:none}}
 @media (prefers-reduced-motion:reduce){.fx,.flow{display:none}.core{animation:none}}
+
+/* Whole page: wafer dots and drifting light in every section, signals running through the content */
+.band:not(.dark){position:relative;isolation:isolate;overflow:clip}
+.band:not(.dark)::before,.band:not(.dark)::after{content:"";position:absolute;z-index:-1;pointer-events:none}
+.band:not(.dark)::before{inset:0;
+  background-image:radial-gradient(circle,light-dark(rgba(37,99,235,.18),rgba(147,197,253,.16)) 1.2px,transparent 1.8px);background-size:28px 28px;
+  -webkit-mask-image:radial-gradient(ellipse 36% 70% at var(--gx,100%) var(--gy,0%),#000,transparent 72%);
+  mask-image:radial-gradient(ellipse 36% 70% at var(--gx,100%) var(--gy,0%),#000,transparent 72%)}
+.band:not(.dark)::after{inset:var(--o,-220px -200px auto auto);width:620px;height:620px;border-radius:50%;
+  background:radial-gradient(circle,light-dark(rgba(37,99,235,.11),rgba(37,99,235,.24)),transparent 66%);
+  animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-70px,50px,0) scale(1.12)}}
+#how{--gx:0%;--gy:100%;--o:auto auto -260px -220px}
+#tutor{--gx:0%;--gy:0%;--o:10% -160px auto auto}
+#outcomes{--gx:100%;--gy:100%;--o:-260px auto auto -200px}
+#vision{--gx:100%;--gy:10%;--o:auto -220px -300px auto}
+#about{--gx:0%;--gy:100%;--o:-240px -180px auto auto}
+#careers{--gx:50%;--gy:100%;--o:auto auto -320px -180px}
+
+/* Tracks: a signal sweeps the top rule; rows light up on hover */
+.tracks{position:relative}
+.tracks::before{content:"";position:absolute;top:-2px;left:0;width:22%;height:2px;
+  background:linear-gradient(90deg,transparent,#3B82F6,#93C5FD);box-shadow:0 0 12px 1px rgba(96,165,250,.7);
+  animation:sweep22 5.5s cubic-bezier(.55,0,.45,1) infinite}
+@keyframes sweep22{0%{transform:translateX(-100%);opacity:0}8%,88%{opacity:1}100%{transform:translateX(455%);opacity:0}}
+.track li{position:relative;transition:padding-left .25s,color .25s}
+.track li::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:2px;border-radius:2px;background:var(--blue);transform:scaleY(0);transition:transform .25s}
+.track li:hover{padding-left:12px;color:var(--accent)}
+.track li:hover::before{transform:scaleY(1)}
+.ev{position:relative;background:linear-gradient(135deg,var(--soft),light-dark(#E8EFFD,#16224A))}
+
+/* How it runs: progress light travelling Week 0 to Week 4 */
+.weeks{position:relative}
+.weeks::after{content:"";position:absolute;top:0;left:0;width:20%;height:4px;
+  background:linear-gradient(90deg,transparent,#3B82F6,#93C5FD);box-shadow:0 0 14px 1px rgba(96,165,250,.7);
+  animation:sweep20 6s cubic-bezier(.55,0,.45,1) infinite}
+@keyframes sweep20{0%{transform:translateX(-100%);opacity:0}8%,86%{opacity:1}100%{transform:translateX(500%);opacity:0}}
+
+/* Tutor: glowing panel, a light circling its edge, and the tutor typing */
+.chat{position:relative;box-shadow:0 34px 90px -28px rgba(37,99,235,.6),0 0 0 1px #233056}
+.typing{display:flex;gap:6px;align-items:center;width:max-content;padding:15px 16px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#93C5FD;animation:bob 1.3s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.16s}.typing i:nth-child(3){animation-delay:.32s}
+@keyframes bob{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-5px);opacity:1}}
+@property --beam{syntax:'<angle>';inherits:false;initial-value:0deg}
+.chat::after,.teaser::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--beam),transparent 0 70%,#2563EB 84%,#93C5FD 92%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:beam 6s linear infinite}
+@keyframes beam{to{--beam:360deg}}
+
+/* Outcomes: the Altrion diamond marks each one and twinkles in turn */
+.outcomes div{position:relative}
+.outcomes div::before{content:"";position:absolute;top:-1px;left:0;right:20px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.outcomes div:hover::before{transform:scaleX(1)}
+.outcomes b::before{content:"";display:inline-block;width:8px;height:8px;margin:0 11px 2px 1px;background:var(--blue);transform:rotate(45deg);animation:twinkle 4s ease-in-out infinite}
+.outcomes div:nth-child(2) b::before{animation-delay:.5s}.outcomes div:nth-child(3) b::before{animation-delay:1s}.outcomes div:nth-child(4) b::before{animation-delay:1.5s}
+@keyframes twinkle{0%,30%,100%{box-shadow:none;background:var(--blue)}12%{background:#93C5FD;box-shadow:0 0 0 4px rgba(147,197,253,.25),0 0 14px #60A5FA}}
+
+/* Vision: a pulse travels the road from Academy to Edge-AI chip, lighting each stop */
+.stages{position:relative}
+.stages::before{content:"";position:absolute;top:37px;left:15px;right:calc(20% - 15px);height:2px;
+  background:repeating-linear-gradient(90deg,var(--line) 0 7px,transparent 7px 13px)}
+.stages::after{content:"";position:absolute;top:33px;left:11px;width:10px;height:10px;border-radius:50%;
+  background:#93C5FD;box-shadow:0 0 0 4px rgba(37,99,235,.2),0 0 16px 2px #3B82F6;animation:road 5s linear infinite}
+@keyframes road{0%{left:11px;opacity:0}4%{opacity:1}85%{left:calc(80% + 11px);opacity:1}90%,100%{left:calc(80% + 11px);opacity:0}}
+.stages .n{position:relative;z-index:1;background:var(--bg)}
+.stages li:first-child .n{animation:here 2.4s ease-out infinite}
+@keyframes here{0%{box-shadow:0 0 0 0 rgba(37,99,235,.55)}100%{box-shadow:0 0 0 12px rgba(37,99,235,0)}}
+.stages li:nth-child(n+2) .n{animation:ping 5s ease-out infinite}
+.stages li:nth-child(2) .n{animation-delay:1.06s}.stages li:nth-child(3) .n{animation-delay:2.13s}.stages li:nth-child(4) .n{animation-delay:3.19s}.stages li:nth-child(5) .n{animation-delay:4.25s}
+@keyframes ping{0%{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 4px rgba(37,99,235,.18),0 0 14px rgba(96,165,250,.6)}18%,100%{border-color:var(--line);color:inherit;box-shadow:none}}
+
+/* About and careers */
+.founder dt{transition:color .25s}
+.founder dt:hover{color:var(--accent)}
+.teaser{position:relative;background:linear-gradient(135deg,var(--bg),light-dark(#EEF3FF,#121B3A))}
+
+/* Buttons: soft glow and a sheen on hover */
+.btn.primary{position:relative;overflow:hidden;box-shadow:0 10px 26px -12px rgba(37,99,235,.8)}
+.btn.primary::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg);transition:left .65s}
+.btn.primary:hover::after{left:130%}
+
+@media (max-width:900px){.stages::before,.stages::after{display:none}.stages li:nth-child(n+2) .n{animation:none}}
+@media (prefers-reduced-motion:reduce){
+  .tracks::before,.weeks::after,.stages::after,.chat::after,.teaser::after{display:none}
+  .band:not(.dark)::after,.typing i,.outcomes b::before,.stages .n,.stages li .n{animation:none!important}}
+
+/* White and soft sections: a light blue wash, a glow, and faint chip traces in a corner */
+.band:not(.dark){--base:var(--bg);background:
+  var(--trace,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 240'%3E%3Cg fill='none' stroke='%232563EB' stroke-width='2' stroke-linejoin='round' stroke-opacity='.13'%3E%3Cpath d='M0 50H170l40 40h150'/%3E%3Cpath d='M0 100H130l40 40h120l30 30h80'/%3E%3Cpath d='M0 160H80l40 40h130'/%3E%3Cpath d='M0 215H200l25-25h135'/%3E%3Cpath d='M40 0v30l30 30'/%3E%3Cpath d='M300 0v20l-20 20'/%3E%3C/g%3E%3Cg fill='%232563EB' fill-opacity='.18'%3E%3Ccircle cx='360' cy='90' r='4.5'/%3E%3Ccircle cx='400' cy='170' r='4.5'/%3E%3Ccircle cx='250' cy='200' r='4.5'/%3E%3Ccircle cx='360' cy='190' r='4.5'/%3E%3Ccircle cx='70' cy='60' r='4.5'/%3E%3Ccircle cx='280' cy='40' r='4.5'/%3E%3C/g%3E%3Cg stroke='%232563EB' stroke-opacity='.2' stroke-width='2' fill='%232563EB' fill-opacity='.04'%3E%3Crect x='405' y='55' width='90' height='90' rx='8'/%3E%3C/g%3E%3Cg stroke='%232563EB' stroke-opacity='.2' stroke-width='2'%3E%3Cpath d='M420 45v10M420 145v10'/%3E%3Cpath d='M435 45v10M435 145v10'/%3E%3Cpath d='M450 45v10M450 145v10'/%3E%3Cpath d='M465 45v10M465 145v10'/%3E%3Cpath d='M480 45v10M480 145v10'/%3E%3Cpath d='M395 70h10M495 70h10'/%3E%3Cpath d='M395 85h10M495 85h10'/%3E%3Cpath d='M395 100h10M495 100h10'/%3E%3Cpath d='M395 115h10M495 115h10'/%3E%3Cpath d='M395 130h10M495 130h10'/%3E%3C/g%3E%3Crect x='432' y='82' width='36' height='36' rx='3' fill='%232563EB' fill-opacity='.1'/%3E%3C/svg%3E")) no-repeat var(--tp,right -30px bottom 10px)/min(520px,70vw) auto,
+  radial-gradient(760px 420px at var(--hp,0% 100%),light-dark(rgba(37,99,235,.08),rgba(37,99,235,.13)),transparent 70%),
+  linear-gradient(180deg,var(--base),light-dark(#F3F7FF,var(--base)))}
+.band.alt{--base:var(--soft)}
+#tracks{--tp:right -40px bottom -120px;--hp:0% 0%}
+#how{--trace:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 240'%3E%3Cg transform='translate(520 0) scale(-1 1)'%3E%3Cg fill='none' stroke='%232563EB' stroke-width='2' stroke-linejoin='round' stroke-opacity='.13'%3E%3Cpath d='M0 50H170l40 40h150'/%3E%3Cpath d='M0 100H130l40 40h120l30 30h80'/%3E%3Cpath d='M0 160H80l40 40h130'/%3E%3Cpath d='M0 215H200l25-25h135'/%3E%3Cpath d='M40 0v30l30 30'/%3E%3Cpath d='M300 0v20l-20 20'/%3E%3C/g%3E%3Cg fill='%232563EB' fill-opacity='.18'%3E%3Ccircle cx='360' cy='90' r='4.5'/%3E%3Ccircle cx='400' cy='170' r='4.5'/%3E%3Ccircle cx='250' cy='200' r='4.5'/%3E%3Ccircle cx='360' cy='190' r='4.5'/%3E%3Ccircle cx='70' cy='60' r='4.5'/%3E%3Ccircle cx='280' cy='40' r='4.5'/%3E%3C/g%3E%3Cg stroke='%232563EB' stroke-opacity='.2' stroke-width='2' fill='%232563EB' fill-opacity='.04'%3E%3Crect x='405' y='55' width='90' height='90' rx='8'/%3E%3C/g%3E%3Cg stroke='%232563EB' stroke-opacity='.2' stroke-width='2'%3E%3Cpath d='M420 45v10M420 145v10'/%3E%3Cpath d='M435 45v10M435 145v10'/%3E%3Cpath d='M450 45v10M450 145v10'/%3E%3Cpath d='M465 45v10M465 145v10'/%3E%3Cpath d='M480 45v10M480 145v10'/%3E%3Cpath d='M395 70h10M495 70h10'/%3E%3Cpath d='M395 85h10M495 85h10'/%3E%3Cpath d='M395 100h10M495 100h10'/%3E%3Cpath d='M395 115h10M495 115h10'/%3E%3Cpath d='M395 130h10M495 130h10'/%3E%3C/g%3E%3Crect x='432' y='82' width='36' height='36' rx='3' fill='%232563EB' fill-opacity='.1'/%3E%3C/g%3E%3C/svg%3E");--tp:left -40px bottom -120px;--hp:100% 100%}
+#tutor{--tp:right -40px bottom -130px;--hp:100% 50%}
+#outcomes{--trace:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 240'%3E%3Cg transform='translate(520 0) scale(-1 1)'%3E%3Cg fill='none' stroke='%232563EB' stroke-width='2' stroke-linejoin='round' stroke-opacity='.13'%3E%3Cpath d='M0 50H170l40 40h150'/%3E%3Cpath d='M0 100H130l40 40h120l30 30h80'/%3E%3Cpath d='M0 160H80l40 40h130'/%3E%3Cpath d='M0 215H200l25-25h135'/%3E%3Cpath d='M40 0v30l30 30'/%3E%3Cpath d='M300 0v20l-20 20'/%3E%3C/g%3E%3Cg fill='%232563EB' fill-opacity='.18'%3E%3Ccircle cx='360' cy='90' r='4.5'/%3E%3Ccircle cx='400' cy='170' r='4.5'/%3E%3Ccircle cx='250' cy='200' r='4.5'/%3E%3Ccircle cx='360' cy='190' r='4.5'/%3E%3Ccircle cx='70' cy='60' r='4.5'/%3E%3Ccircle cx='280' cy='40' r='4.5'/%3E%3C/g%3E%3Cg stroke='%232563EB' stroke-opacity='.2' stroke-width='2' fill='%232563EB' fill-opacity='.04'%3E%3Crect x='405' y='55' width='90' height='90' rx='8'/%3E%3C/g%3E%3Cg stroke='%232563EB' stroke-opacity='.2' stroke-width='2'%3E%3Cpath d='M420 45v10M420 145v10'/%3E%3Cpath d='M435 45v10M435 145v10'/%3E%3Cpath d='M450 45v10M450 145v10'/%3E%3Cpath d='M465 45v10M465 145v10'/%3E%3Cpath d='M480 45v10M480 145v10'/%3E%3Cpath d='M395 70h10M495 70h10'/%3E%3Cpath d='M395 85h10M495 85h10'/%3E%3Cpath d='M395 100h10M495 100h10'/%3E%3Cpath d='M395 115h10M495 115h10'/%3E%3Cpath d='M395 130h10M495 130h10'/%3E%3C/g%3E%3Crect x='432' y='82' width='36' height='36' rx='3' fill='%232563EB' fill-opacity='.1'/%3E%3C/g%3E%3C/svg%3E");--tp:left -40px bottom -165px;--hp:0% 100%}
+#vision{--tp:right -40px bottom -120px;--hp:100% 100%}
+#about{--trace:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 240'%3E%3Cg transform='translate(520 0) scale(-1 1)'%3E%3Cg fill='none' stroke='%232563EB' stroke-width='2' stroke-linejoin='round' stroke-opacity='.13'%3E%3Cpath d='M0 50H170l40 40h150'/%3E%3Cpath d='M0 100H130l40 40h120l30 30h80'/%3E%3Cpath d='M0 160H80l40 40h130'/%3E%3Cpath d='M0 215H200l25-25h135'/%3E%3Cpath d='M40 0v30l30 30'/%3E%3Cpath d='M300 0v20l-20 20'/%3E%3C/g%3E%3Cg fill='%232563EB' fill-opacity='.18'%3E%3Ccircle cx='360' cy='90' r='4.5'/%3E%3Ccircle cx='400' cy='170' r='4.5'/%3E%3Ccircle cx='250' cy='200' r='4.5'/%3E%3Ccircle cx='360' cy='190' r='4.5'/%3E%3Ccircle cx='70' cy='60' r='4.5'/%3E%3Ccircle cx='280' cy='40' r='4.5'/%3E%3C/g%3E%3Cg stroke='%232563EB' stroke-opacity='.2' stroke-width='2' fill='%232563EB' fill-opacity='.04'%3E%3Crect x='405' y='55' width='90' height='90' rx='8'/%3E%3C/g%3E%3Cg stroke='%232563EB' stroke-opacity='.2' stroke-width='2'%3E%3Cpath d='M420 45v10M420 145v10'/%3E%3Cpath d='M435 45v10M435 145v10'/%3E%3Cpath d='M450 45v10M450 145v10'/%3E%3Cpath d='M465 45v10M465 145v10'/%3E%3Cpath d='M480 45v10M480 145v10'/%3E%3Cpath d='M395 70h10M495 70h10'/%3E%3Cpath d='M395 85h10M495 85h10'/%3E%3Cpath d='M395 100h10M495 100h10'/%3E%3Cpath d='M395 115h10M495 115h10'/%3E%3Cpath d='M395 130h10M495 130h10'/%3E%3C/g%3E%3Crect x='432' y='82' width='36' height='36' rx='3' fill='%232563EB' fill-opacity='.1'/%3E%3C/g%3E%3C/svg%3E");--tp:left -40px bottom -130px;--hp:0% 0%}
+#careers{--tp:right -40px bottom -130px;--hp:100% 100%}
+
+/* NIGHT: the whole site lives on the navy of the hero and the thumbnail, one continuous lit surface instead of stacked slides */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0B1020;--ink:#E7EAF4;--muted:#A3AECB;--line:rgba(147,197,253,.14);--soft:rgba(255,255,255,.035);--accent:#93C5FD}
+body{background:#0B1020}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none}
+body::before{background:
+  radial-gradient(900px 640px at 92% 18%,rgba(37,99,235,.17),transparent 70%),
+  radial-gradient(760px 560px at 4% 82%,rgba(30,58,138,.38),transparent 70%),
+  radial-gradient(520px 420px at 50% 50%,rgba(96,165,250,.05),transparent 70%)}
+body::after{background-image:linear-gradient(rgba(147,197,253,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(147,197,253,.035) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 50%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 90% 80% at 50% 50%,#000 30%,transparent 85%)}
+.band:not(.dark),.band.alt{--base:transparent;background-color:transparent}
+.band:not(.dark){border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(147,197,253,.22),transparent) 1}
+.hero::before{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.hero::after{-webkit-mask-image:radial-gradient(ellipse 75% 70% at 68% 48%,#000 15%,transparent 78%),linear-gradient(#000 70%,transparent);-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 75% 70% at 68% 48%,#000 15%,transparent 78%),linear-gradient(#000 70%,transparent);mask-composite:intersect}
+.dark{background:transparent}
+h2{background:linear-gradient(100deg,#FFFFFF 40%,#D6E2FB);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* glass cards with a light that follows the pointer */
+.tracks>.track,.ev,.outcomes>div,.founder dl,.teaser,.weeks li{
+  background:
+    radial-gradient(380px circle at var(--mx,-500px) var(--my,-500px),rgba(96,165,250,.13),transparent 60%),
+    linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012));
+  border:1px solid rgba(147,197,253,.13);border-radius:18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 50px -30px rgba(0,0,0,.8);
+  transition:border-color .3s,transform .3s,box-shadow .3s}
+.tracks>.track:hover,.outcomes>div:hover,.weeks li:hover{border-color:rgba(147,197,253,.34);transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 26px 60px -28px rgba(37,99,235,.55)}
+
+.tracks{border-top:1px solid var(--line);padding-top:26px;gap:16px}
+.tracks>.track{padding:22px 20px 22px;border:1px solid rgba(147,197,253,.13)}
+.tracks::before{top:-1px}
+.ticon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:16px;border-radius:12px;
+  background:linear-gradient(160deg,rgba(37,99,235,.35),rgba(30,58,138,.25));border:1px solid rgba(147,197,253,.3);box-shadow:0 0 24px -6px rgba(59,130,246,.7)}
+.ticon svg{width:24px;height:24px;fill:none;stroke:#BFDBFE;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lvl.b{background:rgba(34,197,94,.14);color:#86EFAC}
+.lvl.i{background:rgba(59,130,246,.2);color:#BFDBFE}
+.lvl.a{background:rgba(245,158,11,.15);color:#FCD34D}
+.ev{background:
+    radial-gradient(380px circle at var(--mx,-500px) var(--my,-500px),rgba(96,165,250,.13),transparent 60%),
+    linear-gradient(120deg,rgba(37,99,235,.16),rgba(255,255,255,.02) 60%)}
+
+.weeks{gap:14px}
+.weeks li{padding:0 18px 20px;overflow:hidden}
+.weeks li::before{margin:0 -18px 20px;height:3px}
+.weeks::after{display:none}
+.weeks li::before{background:linear-gradient(90deg,rgba(147,197,253,.12),rgba(147,197,253,.12)) no-repeat,var(--line)}
+.weeks li::after{content:"";position:absolute}
+.weeks li{position:relative}
+.weeks li::before{background-image:linear-gradient(90deg,transparent,#3B82F6,#93C5FD,transparent);background-size:40% 100%;background-repeat:no-repeat;background-position:-60% 0;animation:wk 6s cubic-bezier(.55,0,.45,1) infinite}
+.weeks li:nth-child(2)::before{animation-delay:.9s}.weeks li:nth-child(3)::before{animation-delay:1.8s}.weeks li:nth-child(4)::before{animation-delay:2.7s}
+.weeks li:last-child::before{background-color:var(--blue);animation-delay:3.6s}
+@keyframes wk{0%{background-position:-60% 0}25%,100%{background-position:160% 0}}
+
+.outcomes{border-top:0;gap:16px}
+.outcomes>div{padding:22px}
+.outcomes div::before{left:22px;right:22px}
+.founder dl{padding:6px 26px 10px}
+.founder dt:first-child{border-top:0}
+.stages .n{background:#0B1020}
+.chip{background:rgba(37,99,235,.16);border:1px solid rgba(147,197,253,.22);color:#DBE6FF}
+.chat{background:#0D1530}
+.teaser{border-color:rgba(147,197,253,.18)}
+.btn.line{border-color:rgba(147,197,253,.3)}
+#join{border-top:1px solid transparent;border-image:linear-gradient(90deg,transparent,rgba(147,197,253,.22),transparent) 1}
+@media (max-width:900px){.weeks{gap:12px}}
+@media (prefers-reduced-motion:reduce){.weeks li::before{animation:none}.tracks>.track:hover,.outcomes>div:hover,.weeks li:hover{transform:none}}
+
+.band:not(.dark){overflow:visible;overflow-x:clip}
+.tracks{overflow-x:clip}
+.band:not(.dark),.band.alt{background:var(--trace,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 240'%3E%3Cg fill='none' stroke='%232563EB' stroke-width='2' stroke-linejoin='round' stroke-opacity='.13'%3E%3Cpath d='M0 50H170l40 40h150'/%3E%3Cpath d='M0 100H130l40 40h120l30 30h80'/%3E%3Cpath d='M0 160H80l40 40h130'/%3E%3Cpath d='M0 215H200l25-25h135'/%3E%3Cpath d='M40 0v30l30 30'/%3E%3Cpath d='M300 0v20l-20 20'/%3E%3C/g%3E%3Cg fill='%232563EB' fill-opacity='.18'%3E%3Ccircle cx='360' cy='90' r='4.5'/%3E%3Ccircle cx='400' cy='170' r='4.5'/%3E%3Ccircle cx='250' cy='200' r='4.5'/%3E%3Ccircle cx='360' cy='190' r='4.5'/%3E%3Ccircle cx='70' cy='60' r='4.5'/%3E%3Ccircle cx='280' cy='40' r='4.5'/%3E%3C/g%3E%3Cg stroke='%232563EB' stroke-opacity='.2' stroke-width='2' fill='%232563EB' fill-opacity='.04'%3E%3Crect x='405' y='55' width='90' height='90' rx='8'/%3E%3C/g%3E%3Cg stroke='%232563EB' stroke-opacity='.2' stroke-width='2'%3E%3Cpath d='M420 45v10M420 145v10'/%3E%3Cpath d='M435 45v10M435 145v10'/%3E%3Cpath d='M450 45v10M450 145v10'/%3E%3Cpath d='M465 45v10M465 145v10'/%3E%3Cpath d='M480 45v10M480 145v10'/%3E%3Cpath d='M395 70h10M495 70h10'/%3E%3Cpath d='M395 85h10M495 85h10'/%3E%3Cpath d='M395 100h10M495 100h10'/%3E%3Cpath d='M395 115h10M495 115h10'/%3E%3Cpath d='M395 130h10M495 130h10'/%3E%3C/g%3E%3Crect x='432' y='82' width='36' height='36' rx='3' fill='%232563EB' fill-opacity='.1'/%3E%3C/svg%3E")) no-repeat var(--tp,right -30px bottom 10px)/min(520px,70vw) auto}

@@ -89,24 +89,28 @@
     </div>
     <div class="tracks">
       <article class="track">
+        <span class="ticon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7l8-2M4 7l8 7M4 17l8-3M4 17l8 3M12 5l8 7M12 14l8-2M12 20l8-8"/><circle cx="4" cy="7" r="2"/><circle cx="4" cy="17" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="12" cy="13.5" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="20" cy="12" r="2.2"/></svg></span>
         <h3>Machine Learning</h3>
         <p class="what">Teach software to see, predict and decide.</p>
         <ul><li>House price predictor<span class="lvl b">Beginner</span></li><li>Handwritten digit recognizer<span class="lvl b">Beginner</span></li><li>Study-notes chatbot<span class="lvl i">Intermediate</span></li><li>Gate-delay predictor (ML for chips)<span class="lvl i">Intermediate</span></li><li>Custom object detector (YOLO)<span class="lvl a">Advanced</span></li><li>Fine-tuned transformer for text classification<span class="lvl a">Advanced</span></li></ul>
         <p class="tools">Python, scikit-learn, PyTorch, Hugging Face, YOLO</p>
       </article>
       <article class="track">
+        <span class="ticon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M12 2v4M15 2v4M9 18v4M12 18v4M15 18v4M2 9h4M2 12h4M2 15h4M18 9h4M18 12h4M18 15h4"/></svg></span>
         <h3>VLSI</h3>
         <p class="what">Design the digital logic inside chips.</p>
         <ul><li>4-bit ALU in Verilog<span class="lvl b">Beginner</span></li><li>Traffic-light controller (FSM)<span class="lvl b">Beginner</span></li><li>UART transmitter<span class="lvl i">Intermediate</span></li><li>8-bit mini CPU<span class="lvl i">Intermediate</span></li><li>Asynchronous FIFO with clock-domain crossing<span class="lvl a">Advanced</span></li><li>RV32I RISC-V core (single-cycle)<span class="lvl a">Advanced</span></li><li>APB verification with SystemVerilog and UVM<span class="lvl a">Advanced</span></li><li>RTL to GDS on SKY130 (real chip layout)<span class="lvl a">Advanced</span></li></ul>
         <p class="tools">Verilog, SystemVerilog, UVM, Icarus Verilog, Yosys, cocotb, OpenLane/LibreLane, SKY130</p>
       </article>
       <article class="track">
+        <span class="ticon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21h10M9 21v-4l3-6 6-2"/><circle cx="9" cy="17" r="1.8"/><circle cx="12" cy="11" r="1.8"/><path d="M18 9l2-3M18 9l3 1"/><rect x="5" y="19" width="8" height="2" rx="1"/></svg></span>
         <h3>Robotics</h3>
         <p class="what">Make machines sense, move and react.</p>
         <ul><li>Line-following robot<span class="lvl b">Beginner</span></li><li>Obstacle-avoiding rover<span class="lvl b">Beginner</span></li><li>ROS 2 turtle controller<span class="lvl i">Intermediate</span></li><li>2-link robot arm (simulation)<span class="lvl i">Intermediate</span></li><li>Autonomous navigation with ROS 2 (SLAM + Nav2)<span class="lvl a">Advanced</span></li><li>Self-balancing robot with PID control<span class="lvl a">Advanced</span></li></ul>
         <p class="tools">Arduino, ROS 2, Gazebo, Nav2, Python</p>
       </article>
       <article class="track">
+        <span class="ticon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="8" y="9" width="6" height="6" rx="1"/><path d="M17 9h1.5M17 12h1.5M17 15h1.5M6 5V3M10 5V3M14 5V3M18 5V3"/></svg></span>
         <h3>Embedded Systems</h3>
         <p class="what">Program the hardware directly.</p>
         <ul><li>ESP32 temperature logger<span class="lvl b">Beginner</span></li><li>LED matrix scroller<span class="lvl b">Beginner</span></li><li>IoT sensor dashboard (MQTT)<span class="lvl i">Intermediate</span></li><li>Keypad smart lock<span class="lvl i">Intermediate</span></li><li>Multitasking sensor hub with FreeRTOS<span class="lvl a">Advanced</span></li><li>Bare-metal STM32 drivers (no HAL)<span class="lvl a">Advanced</span></li></ul>
@@ -157,6 +161,7 @@
       <p class="msg ai">Random characters usually mean both sides disagree on timing. What baud rate is your transmitter's clock divider set for, and what is your terminal set to?</p>
       <p class="msg me">9600 in my Verilog, 115200 in the terminal.</p>
       <p class="msg ai">That's the bug. Which side would you change? If it's the Verilog, how would you work out the new divider for a 50 MHz clock?</p>
+      <p class="msg ai typing" aria-hidden="true"><i></i><i></i><i></i></p>
     </div>
   </div>
 </section>
@@ -246,5 +251,9 @@
   </div>
 </section>
 
+<script>
+/* soft light that follows the pointer over cards */
+document.addEventListener('pointermove',function(e){var el=e.target.closest&&e.target.closest('.tracks>.track,.ev,.outcomes>div,.founder dl,.teaser,.weeks li');if(!el)return;var r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+</script>
 </body>
 </html>
